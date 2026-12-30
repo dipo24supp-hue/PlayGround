@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e1215" />
+  <title>ASHENFALL — The Hollow Crown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Ashenfall home"><span class="brand-mark">✦</span><span>ASHENFALL<small>THE HOLLOW CROWN</small></span></a>
+      <div class="top-center"><span class="live-dot"></span> A SINGLE-PLAYER ADVENTURE</div>
+      <button id="sound-toggle" class="icon-button" aria-label="Toggle sound" title="Toggle sound">♫ <span>Sound on</span></button>
+    </header>
+
+    <section id="setup-screen" class="setup-screen">
+      <div class="setup-copy">
+        <div class="eyebrow"><span></span> THE NORTH REMEMBERS</div>
+        <h1>When the light<br>goes <em>hollow.</em></h1>
+        <p class="intro">The old crown has awakened beneath the pines. Choose who you are. Then decide what survives.</p>
+        <div class="chapter-stamp"><span class="stamp-icon">❧</span><div><b>CHAPTER I</b><small>The Briarwood</small></div><span class="stamp-line"></span></div>
+      </div>
+      <div class="setup-card">
+        <div class="card-heading"><div><div class="eyebrow">FORGE YOUR LEGEND</div><h2>Who will you become?</h2></div><div class="step-count"><span>01</span> / 02</div></div>
+        <div class="choice-group"><div class="group-title">CHOOSE YOUR KIN <span>01</span></div><div id="race-options" class="option-grid race-grid"></div></div>
+        <div class="choice-group"><div class="group-title">CHOOSE YOUR CALLING <span>02</span></div><div id="class-options" class="option-grid class-grid"></div></div>
+        <div class="character-summary"><div class="summary-emblem" id="summary-emblem">✦</div><div class="summary-text"><b id="summary-name">The Wayfarer</b><span id="summary-desc">A new legend waits to be written.</span></div><div class="summary-bonus" id="summary-bonus">+ 0</div></div>
+        <button id="begin-button" class="primary-button"><span>ENTER THE BRIARWOOD</span><b>→</b></button>
+        <div class="save-note"><span>⌘</span> Your journey saves automatically</div>
+      </div>
+      <div class="setup-footer"><span>✦</span> A DARK FANTASY ACTION RPG <i></i> 10–15 MIN ADVENTURE</div>
+    </section>
+
+    <section id="game-screen" class="game-screen hidden">
+      <div class="game-topline"><div class="region-name"><span class="region-icon">⌖</span><div><b>THE BRIARWOOD</b><small id="region-subtitle">THE WITCHING HOUR · DAY 01</small></div></div><div class="game-top-actions"><div class="objective-pill"><span class="objective-gem">◆</span><span id="objective-text">Hunt the hollowed</span><b id="objective-count">0 / 8</b></div><button id="pause-button" class="icon-button pause-button" aria-label="Pause">Ⅱ <span>Pause</span></button></div></div>
+      <div class="game-layout">
+        <aside class="side-column left-column">
+          <div class="panel character-panel"><div class="panel-label">YOUR WAYFARER</div><div class="hero-identity"><div class="hero-avatar" id="hero-avatar">✦</div><div><b id="hero-title">Wayfarer</b><small id="hero-subtitle">Human · Knight</small></div><span class="level-tag">LV <b id="level-number">1</b></span></div><div class="xp-row"><span>EXPERIENCE</span><b id="xp-text">0 / 100</b></div><div class="xp-track"><i id="xp-bar"></i></div><div class="stat-row"><span><i class="stat-dot health-dot"></i> Vitality</span><b id="hp-text">100 / 100</b></div><div class="bar-track health-track"><i id="hp-bar"></i></div><div class="stat-row mana-row"><span><i class="stat-dot mana-dot"></i> Focus</span><b id="mana-text">50 / 50</b></div><div class="bar-track mana-track"><i id="mana-bar"></i></div><div class="mini-stats"><div><small>POWER</small><b id="power-stat">12</b></div><div><small>ARMOR</small><b id="armor-stat">5</b></div><div><small>GOLD</small><b id="gold-stat">0</b></div></div></div>
+          <div class="panel quest-panel"><div class="panel-label">FIELD NOTES <span class="quest-mark">✧</span></div><h3 id="quest-title">The Hollowed</h3><p id="quest-copy">The dead stir beneath the roots. Thin their ranks before the forest claims you.</p><div class="quest-progress"><span id="quest-progress-line"></span></div><div class="quest-foot"><span id="quest-progress-label">HOLLOWED SLAIN</span><b id="quest-progress-count">0 / 8</b></div></div>
+          <div class="panel controls-panel"><div class="panel-label">FIELD GUIDE</div><div class="control-line"><kbd>W A S D</kbd><span>Move</span></div><div class="control-line"><kbd>CLICK</kbd><span>Strike</span></div><div class="control-line"><kbd>Q</kbd><span>Special art</span></div><div class="control-line"><kbd>SPACE</kbd><span>Dodge</span></div></div>
+        </aside>
+        <div class="arena-wrap"><canvas id="game-canvas" aria-label="Briarwood action RPG game area"></canvas><div class="canvas-vignette"></div><div id="toast" class="toast"></div><div class="arena-hint" id="arena-hint"><span>WASD</span> to move <i>·</i> click to strike <i>·</i> <span>SPACE</span> to dodge</div><div class="boss-banner hidden" id="boss-banner"><span>✦</span><div><small>THE HOLLOW CROWN</small><b>THE ROOTBOUND WARDEN</b></div><span>✦</span></div></div>
+        <aside class="side-column right-column"><div class="panel inventory-panel"><div class="panel-label">YOUR SATCHEL <span class="bag-count" id="bag-count">0 / 8</span></div><div class="equipment-slot"><span class="equip-icon">⚔</span><div><small>WEAPON</small><b id="weapon-name">Ironbound Blade</b></div><i class="rarity-dot common"></i></div><div class="equipment-slot"><span class="equip-icon armor-icon">◈</span><div><small>ARMOR</small><b id="armor-name">Worn Leather</b></div><i class="rarity-dot common"></i></div><div class="loot-divider"><span>RECENT FINDS</span><i></i></div><div id="loot-list" class="loot-list"><div class="empty-loot"><span>◇</span><p>The forest keeps its<br>treasures close.</p></div></div><div class="bag-footer"><span>GOLD PURSE</span><b><i>◉</i> <span id="gold-purse">0</span></b></div></div><div class="panel ability-panel"><div class="panel-label">BATTLE ARTS</div><div class="ability-row"><div class="ability-key" id="ability-key">Q</div><div><b id="ability-name">Shieldbreak</b><small id="ability-desc">A devastating heavy strike</small></div><span class="ability-cooldown" id="ability-cooldown">READY</span></div><div class="ability-row"><div class="ability-key dodge-key">␣</div><div><b>Quickstep</b><small>Slip beyond their reach</small></div><span class="ability-cooldown">SPACE</span></div><button id="potion-button" class="potion-button"><span>✣</span> Drink field tonic <kbd>1</kbd><b id="potion-count">2</b></button></div><div class="panel map-panel"><div class="map-title"><span>FIELD MAP</span><small>BRIARWOOD</small></div><canvas id="minimap" width="190" height="100"></canvas><div class="map-key"><i></i> You <i class="foe-key"></i> Hostiles</div></div></aside>
+      </div>
+      <div class="game-bottom"><span>ASHENFALL <i>·</i> THE HOLLOW CROWN</span><span id="game-clock">A WIND STIRS IN THE EAST</span><button id="return-button">LEAVE THE BRIARWOOD ↗</button></div>
+      <div class="mobile-controls"><button id="mobile-attack">⚔<small>STRIKE</small></button><button id="mobile-special">✦<small>SPECIAL</small></button><button id="mobile-dodge">➤<small>DODGE</small></button><button id="mobile-potion">✣<small>TONIC</small></button></div>
+    </section>
+    <div id="modal-layer" class="modal-layer hidden"><div class="modal-card" id="modal-card"></div></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
